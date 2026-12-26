@@ -4,7 +4,22 @@ Aprendizaje de la ubicación de los acontecimientos bíblicos. Esta versión con
 
 **Importante:** la primera vez se empieza con el progreso en cero. No se elimina el almacenamiento de la versión anterior; simplemente no se utiliza. La base de datos debe ser nueva si quieres comenzar desde cero.
 
-## Activación desde GitHub y Cloudflare Pages
+## Activación con Cloudflare Workers desde el repositorio (recomendado)
+
+En Workers & Pages, selecciona Crear aplicación > Desde repositorio Git > GitHub > `memoria-biblica`. Para configurar tu Worker:
+
+- Nombre del proyecto: `memoria-biblica`.
+- Comando de compilación: dejar vacío.
+- Comando de implementación: `npx wrangler deploy`.
+- Rama de producción: `main`.
+
+La configuración `wrangler.jsonc` sirve los archivos de `public`, conecta la API de sincronización y solicita que Wrangler aprovisione automáticamente D1 con el binding `DB`. Si el despliegue no logra crear D1 automáticamente, crea una base D1 nueva y configura ese binding. 
+
+Después de desplegar, en el Worker abre Settings > Variables and Secrets, crea un Secret llamado `MEMORIA_PASSWORD` de al menos 20 caracteres (mejor, una contraseña aleatoria de 24 o más). Guarda y despliega la configuración. No pongas la contraseña en GitHub. Entra en la URL `workers.dev` desde tus dispositivos.
+
+La opción Pages de abajo se conserva como alternativa, pero no hace falta usar ambas.
+
+## Activación alternativa desde GitHub y Cloudflare Pages
 
 1. La versión sincronizada ya está en este repositorio, en `public` y `functions`. Los archivos originales de la raíz se conservan para compatibilidad con la versión anterior.
 2. En Cloudflare, abre **Workers & Pages** > **Create application** y elige **Pages** > importar un repositorio Git existente. Autoriza a Cloudflare para acceder únicamente al repositorio que corresponda.
